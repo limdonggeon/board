@@ -45,4 +45,18 @@ public class CustomRestAdvice {
         errorMap.put("msg",  "No Such Element Exception");
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorMap);
     }
+
+    // DB 무결성, 외래키 제약 위반 예외 처리
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<Map<String, String>> handleFKException(DataIntegrityViolationException e) {
+
+        log.error("Data integrity violation", e);
+
+        Map<String, String> errorMap = new HashMap<>();
+
+        errorMap.put("time", ""+System.currentTimeMillis());
+        errorMap.put("msg", "constraint fails");
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(errorMap);
+    }
 }
