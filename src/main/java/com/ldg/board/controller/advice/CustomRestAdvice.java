@@ -1,10 +1,12 @@
 package com.ldg.board.controller.advice;
 
 import lombok.extern.log4j.Log4j2;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.HashMap;
@@ -33,9 +35,9 @@ public class CustomRestAdvice {
 
     // 존재하지 않는 게시글 조회 했을 때 캐치
     @ExceptionHandler({NoSuchElementException.class})
-    public ResponseEntity<Map<String, String>> handleNoSuchElement(Exception e) {
+    public ResponseEntity<Map<String, String>> handleNoSuchElement(NoSuchElementException e) {
 
-        log.error(e);
+        log.error("No such element exception", e);
 
         Map<String, String> errorMap = new HashMap<>();
 
